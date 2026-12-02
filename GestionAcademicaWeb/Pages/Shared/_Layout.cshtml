@@ -1,0 +1,80 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestión Académica</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GestionAcademicaWeb.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="d-flex min-vh-100">
+
+       <aside class="sidebar" style="width: 250px; flex-shrink: 0;">
+
+            <h4 class="text-center mb-4">
+                Gestión Académica
+            </h4>
+
+            <hr class="border-secondary" />
+
+            <nav class="nav flex-column gap-2">
+
+                <a class="nav-link text-white rounded"
+                   asp-page="/Index">
+                     🏠 Inicio
+
+                </a>
+
+                <a class="nav-link text-white rounded"
+                   asp-page="/Estudiantes/Index">
+                    🎓 Estudiantes
+                </a>
+
+                <a class="nav-link text-white rounded"
+                   asp-page="/Profesores/Index">
+                    🧑🏻‍🏫 Profesores
+                </a>
+
+                <a class="nav-link text-white rounded"
+                   asp-page="/Asignaturas/Index">
+                    📚 Asignaturas
+                </a>
+
+                <a class="nav-link text-white rounded"
+                   asp-page="/Inscripciones/Index">
+                    📝 Inscripciones
+                </a>
+
+            </nav>
+        </aside>
+
+        <div class="flex-grow-1 d-flex flex-column">
+
+            <header class="bg-white border-bottom shadow-sm p-3">
+                <h5 class="mb-0">@ViewData["Title"]</h5>
+            </header>
+
+            <main class="container-fluid p-4 flex-grow-1">
+                @RenderBody()
+            </main>
+
+            <footer class="border-top text-muted text-center p-3">
+                &copy; 2026 - Sistema de Gestión Académica
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+@page "{id:int}"
+@model GestionAcademicaWeb.Pages.Asignaturas.EditModel
+
+@{
+    ViewData["Title"] = "Editar asignatura";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h1>Editar asignatura</h1>
+        <p class="text-muted">Modifica los datos de la asignatura seleccionada.</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Nombre" class="form-label">
+                        Nombre de la asignatura
+                    </label>
+
+                    <input asp-for="Input.Nombre" class="form-control" />
+
+                    <span asp-validation-for="Input.Nombre"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Creditos" class="form-label">
+                        Créditos
+                    </label>
+
+                    <input asp-for="Input.Creditos"
+                           type="number"
+                           class="form-control" />
+
+                    <span asp-validation-for="Input.Creditos"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
+                    <a asp-page="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

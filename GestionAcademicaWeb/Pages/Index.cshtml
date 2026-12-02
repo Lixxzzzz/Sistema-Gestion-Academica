@@ -1,0 +1,146 @@
+﻿
+@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Panel principal";
+}
+
+<div class="container-fluid py-3">
+
+    <div class="mb-4">
+        <h1 class="fw-bold" style="color: #39205f;">
+            ¡Bienvenido a Gestión Académica!
+        </h1>
+        <p class="text-muted">
+            Administra y consulta toda la información de tu sistema académico.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- ESTUDIANTES -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <p class="text-muted mb-1">Estudiantes</p>
+                            <h2 class="fw-bold mb-0" style="color: #7042a5;">
+                                @Model.TotalEstudiantes
+                            </h2>
+                        </div>
+                        <div class="rounded-3 p-3"
+                             style="background: #eee5f8; font-size: 28px;">
+                            🎓
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        Estudiantes registrados
+                    </p>
+                    <a asp-page="/Estudiantes/Index"
+                       class="btn btn-primary w-100">
+                        Ver estudiantes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFESORES -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <p class="text-muted mb-1">Profesores</p>
+                            <h2 class="fw-bold mb-0" style="color: #7042a5;">
+                                @Model.TotalProfesores
+                            </h2>
+                        </div>
+                        <div class="rounded-3 p-3"
+                             style="background: #eee5f8; font-size: 28px;">
+                            👨‍🏫
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        Profesores registrados
+                    </p>
+                    <a asp-page="/Profesores/Index"
+                       class="btn btn-primary w-100">
+                        Ver profesores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASIGNATURAS -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <p class="text-muted mb-1">Asignaturas</p>
+                            <h2 class="fw-bold mb-0" style="color: #7042a5;">
+                                @Model.TotalAsignaturas
+                            </h2>
+                        </div>
+                        <div class="rounded-3 p-3"
+                             style="background: #eee5f8; font-size: 28px;">
+                            📚
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        Asignaturas disponibles
+                    </p>
+                    <a asp-page="/Asignaturas/Index"
+                       class="btn btn-primary w-100">
+                        Ver asignaturas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSCRIPCIONES -->
+        <div class="col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <p class="text-muted mb-1">Inscripciones</p>
+                            <h2 class="fw-bold mb-0" style="color: #7042a5;">
+                                @Model.TotalInscripciones
+                            </h2>
+                        </div>
+                        <div class="rounded-3 p-3"
+                             style="background: #eee5f8; font-size: 28px;">
+                            📝
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        Inscripciones realizadas
+                    </p>
+                    <a asp-page="/Inscripciones/Index"
+                       class="btn btn-primary w-100">
+                        Ver inscripciones
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BIENVENIDA -->
+    <div class="card mt-4">
+        <div class="card-body p-4">
+            <h4 class="fw-bold" style="color: #39205f;">
+                Panel de administración
+            </h4>
+            <p class="text-muted mb-0">
+                Desde aquí puedes gestionar estudiantes, profesores,
+                asignaturas e inscripciones de manera organizada
+                y sencilla.
+            </p>
+        </div>
+    </div>
+
+</div>

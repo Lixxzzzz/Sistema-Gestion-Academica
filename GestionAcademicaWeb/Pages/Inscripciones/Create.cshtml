@@ -1,0 +1,75 @@
+
+@page
+@model GestionAcademicaWeb.Pages.Inscripciones.CreateModel
+
+@{
+    ViewData["Title"] = "Registrar inscripción";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h1>Registrar inscripción</h1>
+        <p class="text-muted">
+            Selecciona el estudiante y la asignatura que deseas inscribir.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.EstudianteId"
+                           class="form-label">
+                        Estudiante
+                    </label>
+
+                    <select asp-for="Input.EstudianteId"
+                            asp-items="Model.Estudiantes"
+                            class="form-select">
+                        <option value="0">Seleccione un estudiante</option>
+                    </select>
+
+                    <span asp-validation-for="Input.EstudianteId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.AsignaturaId"
+                           class="form-label">
+                        Asignatura
+                    </label>
+
+                    <select asp-for="Input.AsignaturaId"
+                            asp-items="Model.Asignaturas"
+                            class="form-select">
+                        <option value="0">Seleccione una asignatura</option>
+                    </select>
+
+                    <span asp-validation-for="Input.AsignaturaId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Registrar inscripción
+                    </button>
+
+                    <a asp-page="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

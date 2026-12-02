@@ -1,0 +1,131 @@
+
+/* ===== CONFIGURACIÓN GENERAL ===== */
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: #f7f5fc;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== BARRA LATERAL ===== */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #39205f, #211238);
+    color: white;
+    padding: 25px 15px;
+}
+
+.sidebar h4 {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.sidebar hr {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 25px 0;
+}
+
+.sidebar .nav-link {
+    color: #e2d8f5 !important;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #654394;
+    color: white !important;
+    transform: translateX(3px);
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+
+main {
+    min-width: 0;
+}
+
+header {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+}
+
+header h5 {
+    color: #39205f;
+    font-weight: 700;
+}
+
+/* ===== TARJETAS ===== */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(50, 30, 80, 0.07);
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid #eee8f7;
+    font-weight: 600;
+}
+
+/* ===== TABLAS ===== */
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* ===== BOTONES ===== */
+
+.btn {
+    border-radius: 7px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #7042a5;
+    border-color: #7042a5;
+}
+
+.btn-primary:hover {
+    background-color: #57317f;
+    border-color: #57317f;
+}
+
+/* ===== CAMPOS ===== */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #9b78c7;
+    box-shadow: 0 0 0 0.2rem rgba(112, 66, 165, 0.15);
+}
+
+/* ===== PIE DE PÁGINA ===== */
+
+footer {
+    background-color: white;
+    font-size: 13px;
+}

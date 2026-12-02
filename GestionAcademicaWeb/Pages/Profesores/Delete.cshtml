@@ -1,0 +1,69 @@
+
+@page "{id:int}"
+@model GestionAcademicaWeb.Pages.Profesores.DeleteModel
+
+@{
+    ViewData["Title"] = "Eliminar profesor";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h1>Eliminar profesor</h1>
+        <p class="text-muted">
+            Confirma si deseas eliminar este registro.
+        </p>
+    </div>
+
+    @if (Model.Profesor != null)
+    {
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <div class="alert alert-warning">
+                    <strong>Atención:</strong>
+                    Esta acción no se puede deshacer.
+                </div>
+
+                <h5 class="mb-3">Datos del profesor</h5>
+
+                <dl class="row">
+                    <dt class="col-sm-3">Nombre</dt>
+                    <dd class="col-sm-9">
+                        @Model.Profesor.Nombre
+                    </dd>
+
+                    <dt class="col-sm-3">Apellido</dt>
+                    <dd class="col-sm-9">
+                        @Model.Profesor.Apellido
+                    </dd>
+
+                    <dt class="col-sm-3">Correo</dt>
+                    <dd class="col-sm-9">
+                        @Model.Profesor.Correo
+                    </dd>
+
+                    <dt class="col-sm-3">Especialidad</dt>
+                    <dd class="col-sm-9">
+                        @Model.Profesor.Especialidad
+                    </dd>
+
+                    <dt class="col-sm-3">Salario</dt>
+                    <dd class="col-sm-9">
+                        @Model.Profesor.Salario.ToString("N2")
+                    </dd>
+                </dl>
+
+                <form method="post">
+                    <button type="submit" class="btn btn-danger">
+                        Confirmar eliminación
+                    </button>
+
+                    <a asp-page="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </form>
+
+            </div>
+        </div>
+    }
+</div>

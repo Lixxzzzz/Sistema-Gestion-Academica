@@ -1,0 +1,80 @@
+
+@page
+@model GestionAcademicaWeb.Pages.Asignaturas.IndexModel
+
+@{
+    ViewData["Title"] = "Asignaturas";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Asignaturas</h1>
+            <p class="text-muted">Listado de asignaturas registradas</p>
+        </div>
+
+        <a asp-page="Create" class="btn btn-primary">
+            + Registrar asignatura
+        </a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model.Asignaturas.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+                    Todavía no hay asignaturas registradas.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Créditos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var asignatura in Model.Asignaturas)
+                            {
+                                <tr>
+                                    <td>@asignatura.Nombre</td>
+                                    <td>@asignatura.Creditos</td>
+
+                                    <td>
+                                        <a asp-page="Edit"
+                                           asp-route-id="@asignatura.Id"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-page="Delete"
+                                           asp-route-id="@asignatura.Id"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+
+@page
+@model GestionAcademicaWeb.Pages.Inscripciones.IndexModel
+
+@{
+    ViewData["Title"] = "Inscripciones";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Inscripciones</h1>
+            <p class="text-muted">Listado de inscripciones registradas</p>
+        </div>
+
+        <a asp-page="Create" class="btn btn-primary">
+            + Registrar inscripción
+        </a>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model.Inscripciones.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+                    Todavía no hay inscripciones registradas.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Asignatura</th>
+                                <th>Fecha de inscripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var inscripcion in Model.Inscripciones)
+                            {
+                                <tr>
+                                    <td>
+                                        @(inscripcion.Estudiante?.NombreCompleto ?? "No disponible")
+                                    </td>
+
+                                    <td>
+                                        @(inscripcion.Asignatura?.Nombre ?? "No disponible")
+                                    </td>
+
+                                    <td>
+                                        @inscripcion.FechaInscripcion.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        <a asp-page="Delete"
+                                           asp-route-id="@inscripcion.Id"
+                                           class="btn btn-sm btn-danger">
+                                            Cancelar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
